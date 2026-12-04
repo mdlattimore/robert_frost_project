@@ -1,0 +1,47 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="Eslint" enabled="true" level="WARNING" enabled_by_default="true" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="asgiref" />
+          <option value="certifi" />
+          <option value="cffi" />
+          <option value="charset-normalizer" />
+          <option value="crispy-bootstrap5" />
+          <option value="cryptography" />
+          <option value="defusedxml" />
+          <option value="dj-database-url" />
+          <option value="django" />
+          <option value="django-allauth" />
+          <option value="django-crispy-forms" />
+          <option value="django-debug-toolbar" />
+          <option value="django-simple-deploy" />
+          <option value="dsd-flyio" />
+          <option value="gunicorn" />
+          <option value="idna" />
+          <option value="markdown" />
+          <option value="oauthlib" />
+          <option value="packaging" />
+          <option value="pillow" />
+          <option value="pluggy" />
+          <option value="psycopg" />
+          <option value="psycopg-binary" />
+          <option value="pycparser" />
+          <option value="pyjwt" />
+          <option value="python3-openid" />
+          <option value="requests" />
+          <option value="requests-oauthlib" />
+          <option value="simple-name-parser" />
+          <option value="sorl-thumbnail" />
+          <option value="sqlparse" />
+          <option value="toml" />
+          <option value="typing-extensions" />
+          <option value="urllib3" />
+          <option value="whitenoise" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>
