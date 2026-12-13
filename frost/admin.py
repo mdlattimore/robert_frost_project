@@ -1,6 +1,7 @@
 from django.contrib import admin
 
-from .models import Work, Publication, Appearance
+from .models import Work, Publication, Appearance, PublicationInstance
+
 
 class AppearanceInline(admin.TabularInline):
     model = Appearance
@@ -12,6 +13,10 @@ class PublicationAdmin(admin.ModelAdmin):
     list_display = ['name',]
     ordering = ('name',)
 
+@admin.register(PublicationInstance)
+class PublicationInstanceAdmin(admin.ModelAdmin):
+    list_display = ['__str__',]
+
 @admin.register(Work)
 class WorkAdmin(admin.ModelAdmin):
     list_display = ['title',]
@@ -20,7 +25,7 @@ class WorkAdmin(admin.ModelAdmin):
 
 @admin.register(Appearance)
 class AppearanceAdmin(admin.ModelAdmin):
-    list_display = ['work', 'publication', 'first_appearance',
-        'first_book_appearance', 'textual_variant',]
+    list_display = ['work', 'publication_instance', 'first_appearance',
+        'first_primary_collection_appearance', 'textual_variant',]
     ordering = ('work',)
 
