@@ -1,0 +1,167 @@
+.display-4 {
+    font-size: 2.5rem;
+}
+.display-5 {
+    font-size: 2rem;
+}
+
+.display-6 {
+    font-size: 1.75rem;
+}
+
+.display-7 {
+    font-size: 1.5rem;
+}
+
+h1  {
+    color: midnightblue;
+}
+
+.display-2, .display-6 {
+    margin-bottom: 1px;
+}
+
+.navbar-brand {
+    color: white;
+}
+
+body {
+    background-color: #F5F5F5;
+}
+
+.list-group a {
+    text-decoration: none;
+}
+
+.list-group-item:hover {
+    background-color: #C9C7C7;
+}
+
+.header-links {
+    color: midnightblue;
+    text-decoration-color: midnightblue;
+}
+
+.sidebar-link {
+    color: midnightblue;
+}
+
+/* .limited-login input {max-width: 25%}
+.limited-create-client {max-width: 50%;} */
+
+.list-group-item a {
+    color: black;
+}
+
+.list-group-item:hover, .list-group-item a:hover {
+    background-color: #007BFF;
+    color: white;
+}
+
+header {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-image: url('../images/banner.jpeg');
+    max-height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.container-fluid {
+    padding: 0px;
+}
+
+img {
+    margin-top: 0px;
+}
+
+nav {
+    /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#f0f9ff+0,cbebff+47,a1dbff+100 */
+background: radial-gradient(ellipse at center,  rgba(240,249,255,1) 0%,rgba(203,235,255,1) 47%,rgba(161,219,255,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+
+
+
+
+
+}
+
+.nav-item, .dropdown-toggle {
+    /* color: #F5F5F5; */
+    color: midnightblue;
+    /* color: white; */
+}
+
+.nav-item:hover, .dropdown-toggle:hover {
+    /* color: #56a0d3;     */
+    color:white;
+}
+
+.navbar-nav {
+    margin-right: -5px;
+}
+
+.navbar-brand {
+    font-size: 1.5em;
+}
+
+.navbar a {
+    font-size: 1.15em;
+}
+
+/* Set the border color */
+
+.custom-toggler.navbar-toggler {
+    border-color: midnightblue;
+}
+/* Setting the stroke to green using rgb values (0, 128, 0) */
+
+.custom-toggler .navbar-toggler-icon {
+    background-image: url(
+"data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(25, 25, 112, 0.8)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 8h24M4 16h24M4 24h24'/%3E%3C/svg%3E");
+}
+
+#home-link {
+    padding-left: 0px;
+}
+
+p {
+    font-size: 1.1em;
+}
+
+.login-page {
+    border-width: 3px;
+    border-radius: 10px;
+    border-style: solid;
+    padding: 15px 20px 20px 20px;
+    box-shadow: 5px 4px;
+    border-color: rgba(25, 25, 112, 1);
+    background: radial-gradient(ellipse at center,  rgba(240,249,255,1) 0%,rgba(203,235,255,1) 47%,rgba(161,219,255,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */;
+}
+
+.login-page button {
+    background-color: white;
+}
+
+blockquote {
+    font-size: inherit
+}
+
+.btn {
+    /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#f0f9ff+0,cbebff+47,a1dbff+100 */
+/* background: radial-gradient(ellipse at center,  rgba(240,249,255,1) 0%,rgba(203,235,255,1) 47%,rgb(161, 219, 255) 100%); W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    background-color: rgb(203, 235, 255, 1);
+
+
+
+    color: midnightblue;
+}
+
+html {
+    scroll-behavior: smooth;
+  }
+
+  tbody:first-of-type tr:last-child td {
+    border-bottom: 2px solid black; /* Adjust the border style, thickness, and color */
+  }
+
+

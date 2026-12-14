@@ -1,0 +1,21 @@
+{% extends "_base.html" %}
+
+
+{% block content %}
+    <br>
+    <h1 class="display-6">{{ work.title }}</h1>
+    <p>"{{ work.first_line }}"<br>
+    First published: {{ work.first_publication_year }}<br>
+        
+        Public Domain? <span {% if work.in_public_domain %} style="color:green" {% else %} style="color:red" {% endif %}>{{ work.in_public_domain | yesno | title}}</span><br>
+    {{ work.notes }}</p>
+    <br>
+    <h1 class="display-7">Appearances</h1>
+    <p>* Denotes reference text</p>
+    
+    {% for appearance in work.appearances.all %}
+    {% if appearance.is_reference_text %}*{% endif %}{{ appearance.publication_instance }}<br>
+    {% endfor %}
+    
+
+{% endblock content %}

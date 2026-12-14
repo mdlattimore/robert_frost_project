@@ -3,6 +3,7 @@ from datetime import date
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
+from django.urls import reverse
 from django.utils.text import slugify
 
 
@@ -215,16 +216,48 @@ class PublicationInstance(models.Model):
         return f"{month} {self.publication_day}, {self.publication_year}"
 
 
+def public_domain_cutoff():
+    return date.today().year - 95
+
+
+class WorkQuerySet(models.QuerySet):
+
+    def in_public_domain(self):
+        return self.filter(
+            first_publication_year__lt=public_domain_cutoff()
+        )
+
+
 class Work(models.Model):
     title = models.CharField(max_length=200)
     first_line = models.CharField(max_length=200, blank=True, null=True)
+    first_publication_year = models.PositiveSmallIntegerField(
+        blank=True,
+        null=True,
+        validators=[
+            MinValueValidator(1),
+            MaxValueValidator(9999),
+        ],
+    )
     work_notes = models.TextField(blank=True, null=True)
     slug = models.SlugField(max_length=255, blank=True, unique=True)
+
+    objects = WorkQuerySet.as_manager()
+
+    @property
+    def in_public_domain(self):
+        if self.first_publication_year is None:
+            return None
+
+        return self.first_publication_year < public_domain_cutoff()
 
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.title)
         super().save(*args, **kwargs)
+
+    def get_absolute_url(self):
+        return reverse("work_detail", args=[self.slug])
 
     def __str__(self):
         return self.title
@@ -256,7 +289,13 @@ class Appearance(models.Model):
     first_primary_collection_appearance = models.BooleanField(default=False,
                                                    help_text="Is "
                                                                          "the first appearance in one of Frost's principal poetry collections?")
-
+    is_reference_text = models.BooleanField(
+        default=False,
+        help_text=(
+            "Designates the text against which other "
+            "appearances of this work are compared."
+        ),
+    )
     textual_variant = models.BooleanField(default=False, help_text="Contains "
                                                                    "a textual variant from the version first published in one of Frost’s principal poetry collections.",
                                           verbose_name="Contains Textual Variant")
