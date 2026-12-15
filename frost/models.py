@@ -5,6 +5,8 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
+from markdownx.models import MarkdownxField
+
 
 
 # Create your models here.
@@ -325,3 +327,6 @@ class Appearance(models.Model):
     @property
     def display_title(self):
         return self.published_title or self.work.title
+
+    def get_absolute_url(self):
+        return reverse("appearance_detail", args=[self.pk])

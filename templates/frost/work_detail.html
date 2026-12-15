@@ -14,7 +14,7 @@
     <p>* Denotes reference text</p>
     
     {% for appearance in work.appearances.all %}
-    {% if appearance.is_reference_text %}*{% endif %}{{ appearance.publication_instance }}<br>
+        {% if appearance.is_reference_text %}*{% endif %}<a href="{{ appearance.get_absolute_url }}">{{ appearance.publication_instance }}</a><br>
     {% endfor %}
     
 

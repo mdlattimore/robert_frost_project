@@ -2,4 +2,6 @@
 name = "robert-frost"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "django-markdownx>=4.0.11",
+]
