@@ -2,9 +2,10 @@
 
 {% block content %}
 <br>
-
+<h1 class="display-6">Works by Robert Frost</h1>
+    
 {% for work in works %}
-    <a href="{{ work.get_absolute_url }}">{{ work.title }} ({{ work.first_publication_year }})</a> <br>
+    <a class="slide-link" href="{{ work.get_absolute_url }}">{{ work.title }} ({{ work.first_publication_year }})</a> <br>
 {% endfor %}
 
 {% endblock content %}

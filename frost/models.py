@@ -4,9 +4,9 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.urls import reverse
+from django.utils.safestring import mark_safe
 from django.utils.text import slugify
-from markdownx.models import MarkdownxField
-
+from markdownx.utils import markdownify
 
 
 # Create your models here.
@@ -21,6 +21,13 @@ class Publication(models.Model):
         ("Other", "Other"),
     )
     name = models.CharField(max_length=200)
+    year_first_published = models.PositiveSmallIntegerField(
+        blank=True, null=True,
+        validators=[
+            MinValueValidator(1),
+            MaxValueValidator(9999),
+        ]
+    )
     publication_type = models.CharField(max_length=20, choices=PUBTYPE_CHOICES)
     is_primary_collection = models.BooleanField(
         default=False,
@@ -37,6 +44,9 @@ class Publication(models.Model):
         if not self.slug:
             self.slug = slugify(self.name)
         super().save(*args, **kwargs)
+
+    def get_absolute_url(self):
+        return reverse("publication_detail", args=[self.slug])
 
     def __str__(self):
         return self.name
@@ -77,10 +87,10 @@ class PublicationInstance(models.Model):
 
     publication_year = models.PositiveSmallIntegerField(
         null=True, blank=True,
-        validators = [
-        MinValueValidator(1),
-        MaxValueValidator(9999),
-    ]
+        validators=[
+            MinValueValidator(1),
+            MaxValueValidator(9999),
+        ]
     )
 
     publisher = models.CharField(max_length=200, blank=True, null=True)
@@ -108,9 +118,9 @@ class PublicationInstance(models.Model):
     letter_from = models.CharField(max_length=200, blank=True, null=True)
     letter_to = models.CharField(max_length=200, blank=True, null=True)
 
-
     # all
-    bibliographic_reference = models.CharField(max_length=200, blank=True, null=True)
+    bibliographic_reference = models.CharField(max_length=200, blank=True,
+                                               null=True)
     publication_instance_notes = models.TextField(blank=True, null=True)
 
     owned = models.BooleanField(default=False)
@@ -120,7 +130,7 @@ class PublicationInstance(models.Model):
 
         year: int | None = self.publication_year
         month: int | None = self.publication_month
-        day: int | None= self.publication_day
+        day: int | None = self.publication_day
 
         errors = {}
 
@@ -266,13 +276,17 @@ class Work(models.Model):
 
 
 class Appearance(models.Model):
+
     work = models.ForeignKey(
         Work,
         on_delete=models.CASCADE,
         related_name="appearances",
     )
 
-    work_text = models.TextField(blank=True, null=True)
+    work_text = models.TextField(
+        blank=True,
+        null=True,
+    )
 
     publication_instance = models.ForeignKey(
         PublicationInstance,
@@ -283,14 +297,25 @@ class Appearance(models.Model):
     page_start = models.CharField(max_length=20, blank=True)
     page_end = models.CharField(max_length=20, blank=True)
 
-    published_title = models.CharField(max_length=200, blank=True, null=True)
+    published_title = models.CharField(
+        max_length=200,
+        blank=True,
+        null=True,
+    )
 
-    first_appearance = models.BooleanField(default=False, help_text="Is the "
-                                                                    "first "
-                                                                    "appearance in any publication?")
-    first_primary_collection_appearance = models.BooleanField(default=False,
-                                                   help_text="Is "
-                                                                         "the first appearance in one of Frost's principal poetry collections?")
+    first_appearance = models.BooleanField(
+        default=False,
+        help_text="Is this the first appearance in any publication?",
+    )
+
+    first_primary_collection_appearance = models.BooleanField(
+        default=False,
+        help_text=(
+            "Is this the first appearance in one of Frost's "
+            "principal poetry collections?"
+        ),
+    )
+
     is_reference_text = models.BooleanField(
         default=False,
         help_text=(
@@ -298,10 +323,20 @@ class Appearance(models.Model):
             "appearances of this work are compared."
         ),
     )
-    textual_variant = models.BooleanField(default=False, help_text="Contains "
-                                                                   "a textual variant from the version first published in one of Frost’s principal poetry collections.",
-                                          verbose_name="Contains Textual Variant")
-    appearance_notes = models.TextField(blank=True, null=True)
+
+    textual_variant = models.BooleanField(
+        default=False,
+        verbose_name="Contains Textual Variant",
+        help_text=(
+            "Contains a textual variant from the designated "
+            "reference text for this work."
+        ),
+    )
+
+    appearance_notes = models.TextField(
+        blank=True,
+        null=True,
+    )
 
     def clean(self):
         super().clean()
@@ -327,6 +362,10 @@ class Appearance(models.Model):
     @property
     def display_title(self):
         return self.published_title or self.work.title
+
+    @property
+    def formatted_work_text(self):
+        return mark_safe(markdownify(self.work_text or ""))
 
     def get_absolute_url(self):
         return reverse("appearance_detail", args=[self.pk])

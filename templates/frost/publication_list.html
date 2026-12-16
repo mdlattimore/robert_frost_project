@@ -1,0 +1,14 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+    {% for p in publication %}
+
+        
+            <a class="slide-link" href="{{ p.get_absolute_url }}">{{ p }}</a>
+            <br>
+        
+
+    {% endfor %}
+
+{% endblock content %}

@@ -6,18 +6,33 @@
 
 {% block content %}
     <br>
-    
-<h1 class="display-6">{% if appearance.published_title %}{{ appearance.published_title }}{% else %}{{ appearance.work }}{% endif %}</h1>
+
+    <h1 class="display-6">{% if appearance.published_title %}{{ appearance.published_title }}{% else %}
+        {{ appearance.work }}{% endif %}</h1>
     <hr>
     <p>{{ appearance.publication_instance }}<br>
-First appearance in any publication: {{ appearance.first_appearance | yesno | title }}<br>
-First appearance in primary collection: {{ appearance.first_primary_collection_appearance | yesno | title }}<br>
-Reference text: {{ appearance.is_reference_text | yesno | title }} <br>
-    Textual variant: {{ appearance.textual_variant | yesno | title }}</p>
-{% if appearance.appearance_notes %}<p>Notes:<br>
-    {{ appearance.appearance_notes }}</p>{% endif %}
+        First appearance in any publication: {{ appearance.first_appearance | yesno | title }}<br>
+        First appearance in primary collection: {{ appearance.first_primary_collection_appearance | yesno | title }}<br>
+        Reference text: {{ appearance.is_reference_text | yesno | title }} <br>
+        Textual variant: {{ appearance.textual_variant | yesno | title }} {% if appearance.textual_variant %}(Variants
+            appear below in bold with reference text following in brackets){% endif %}</p>
+    {% if appearance.appearance_notes %}<p>Notes:<br>
+        {{ appearance.appearance_notes }}</p>{% endif %}
 
     <br>
-    <h1 class="display-7")>Text</h1>
-<p style="white-space: pre-wrap">{{ appearance.work_text }}</p>
+
+    {% if not user.is_authenticated and not appearance.work.in_public_domain %}
+        [This work is copyrighted]
+    {% else %}
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="work-text">
+                    <h1 class="display-7">{% if appearance.published_title %}{{ appearance.published_title }}{% else %}
+                        {{ appearance.work.title }}{% endif %}</h1><br>
+                    {{ appearance.formatted_work_text }}
+                </div>
+            </div>
+        </div>
+
+    {% endif %}
 {% endblock content %}

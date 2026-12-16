@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "crispy_forms",
     "crispy_bootstrap5",
     "debug_toolbar",
+    "markdownx",
     # Local
     "accounts",
     "pages",
@@ -208,3 +209,7 @@ ACCOUNT_USERNAME_REQUIRED = False
 ACCOUNT_AUTHENTICATION_METHOD = "email"
 ACCOUNT_EMAIL_REQUIRED = True
 ACCOUNT_UNIQUE_EMAIL = True
+
+MARKDOWNX_MARKDOWN_EXTENSIONS = [
+    "markdown.extensions.nl2br",
+]
