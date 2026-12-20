@@ -1,14 +1,40 @@
 {% extends "_base.html" %}
 
 {% block content %}
+    <br>
+    <div class="page-category">Index of publications</div>
+    <h1 class="display-6">Publications Containing Works By Robert Frost</h1>
+    <p>Years shown (if any) represent the first American edition/printing of the book.</p>
+    <hr>
 
-    {% for p in publication %}
+    {#    {% for p in publication %}#}
+    {##}
+    {#        <a class="slide-link" href="{{ p.get_absolute_url }}">{% if p.publication_type == "Book" %}#}
+    {#            <span class="fst-italic">{{ p }}</span>{% else %}{{ p }}{% endif %}{% if p.year_first_published %} ({{ p.year_first_published }}){% endif %}</a>#}
+    {#        <br>#}
+    {##}
+    {#    {% endfor %}#}
+    <div class="btn-group btn-group-sm sort-toggle" role="group">
+        <a href="?sort=publication"
+           class="btn btn-outline-secondary
+                  {% if sort == 'publication' %}active{% endif %}">
+            Publication Order
+        </a>
 
-        
-            <a class="slide-link" href="{{ p.get_absolute_url }}">{{ p }}</a>
-            <br>
-        
-
+        <a href="?sort=alphabetical"
+           class="btn btn-outline-secondary
+                  {% if sort == 'alphabetical' %}active{% endif %}">
+            Alphabetical
+        </a>
+    </div>
+    <br><br>
+    {% for p in publications %}
+        <a class="slide-link" href="{{ p.get_absolute_url }}">
+        <span class="{% if p.italicize_title %}fst-italic{% endif %}">
+            {{ p }}
+        </span>{% if p.year_first_published %} ({{ p.year_first_published }}){% endif %}
+        </a>
+        <br>
     {% endfor %}
 
 {% endblock content %}

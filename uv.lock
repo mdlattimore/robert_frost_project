@@ -116,10 +116,23 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "django-markdownx" },
+    { name = "roman" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "django-markdownx", specifier = ">=4.0.11" }]
+requires-dist = [
+    { name = "django-markdownx", specifier = ">=4.0.11" },
+    { name = "roman", specifier = ">=5.3.post0" },
+]
+
+[[package]]
+name = "roman"
+version = "5.3.post0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f5/61/5a6f369cdb44eabcf8a8466aed9d82818a97277e49e4855fc0f62c73adfc/roman-5.3.post0.tar.gz", hash = "sha256:dee80f311641602b3562f0693f15a577ea387a24c724605025a9aba0bc1dc6f7", size = 8522, upload-time = "2026-12-10T07:24:11.318Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ed/fb/55f89a4246be20f1eff58166390e297d069f86d5226ee8eef8a98957ea2d/roman-5.3.post0-py3-none-any.whl", hash = "sha256:82c856b92527835bc90e5ed6f2f171484122b6dfc3a54f3c35c5eb71afec8eda", size = 7369, upload-time = "2026-12-10T07:24:10.353Z" },
+]
 
 [[package]]
 name = "sqlparse"

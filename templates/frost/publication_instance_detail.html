@@ -1,0 +1,64 @@
+{% extends "_base.html" %}
+
+{% block content %}
+    <br>
+    <div class="page-category">Edition / Issue</div>
+    <h1 class="display-6"><span class="{% if publication_instance.publication.italicize_title %}fst-italic{% endif %}">
+        {{ publication_instance.display_title }}
+    </span>
+    {{ publication_instance.bibliographic_details }}</h1>
+    {% if publication_instance.publication_instance_notes %}
+        {{ publication_instance.publication_instance_notes | safe }}
+    {% endif %}
+    <hr>
+
+    {#        <div class="btn-group btn-group-sm mb-3" role="group">#}
+    {#            <a href="?sort=publication"#}
+    {#               class="btn btn-outline-secondary#}
+    {#                  {% if sort == 'publication' %}active{% endif %}">#}
+    {#                Publication Order#}
+    {#            </a>#}
+    {##}
+    {#            <a href="?sort=alphabetical"#}
+    {#               class="btn btn-outline-secondary#}
+    {#                  {% if sort == 'alphabetical' %}active{% endif %}">#}
+    {#                Alphabetical#}
+    {#            </a>#}
+    {#        </div> <br>#}
+
+    <div class="row">
+        <div class="col-sm-6 d-flex justify-content-between align-items-center mb-3">
+
+            <h1 class="display-7">Contents</h1>
+
+            <div class="btn-group btn-group-sm sort-toggle" role="group">
+                <a href="?sort=publication"
+                   class="btn btn-outline-secondary
+                  {% if sort == 'publication' %}active{% endif %}">
+                    Publication Order
+                </a>
+
+                <a href="?sort=alphabetical"
+                   class="btn btn-outline-secondary
+                  {% if sort == 'alphabetical' %}active{% endif %}">
+                    Alphabetical
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    {#    simple links#}
+    {#    <a href="?sort=publication" class="slide-link">#}
+    {#        Publication Order#}
+    {#    </a> #}
+    {#    |#}
+    {#    <a href="?sort=alphabetical" class="slide-link">#}
+    {#        Alphabetical#}
+    {#    </a><br><br>#}
+    {% for appearance in appearances %}
+        <a class="slide-link" href="{{ appearance.get_absolute_url }}">{{ appearance.work.title }}
+            (p. {{ appearance.pagination }})</a><br>
+    {% endfor %}
+
+{% endblock content %}

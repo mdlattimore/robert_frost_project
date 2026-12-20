@@ -94,33 +94,91 @@ to narrow margin between label and field
     margin-bottom: 3px;
 }
 
+/*.slide-link {*/
+/*  position: relative;*/
+/*  text-decoration: none;*/
+/*  color: #1a1a1a;*/
+/*  font-weight: 500;*/
+/*}*/
+
+/*.slide-link::after {*/
+/*  content: '';*/
+/*  position: absolute;*/
+/*  width: 100%;*/
+/*  height: 2px;*/
+/*  bottom: -2px;*/
+/*  left: 0;*/
+/*  background-color: #0066ff;*/
+/*  transform: scaleX(0);*/
+/*  transform-origin: bottom right;*/
+/*  transition: transform 0.25s ease-out;*/
+/*}*/
+
+/*.slide-link:hover::after {*/
+/*  transform: scaleX(1);*/
+/*  transform-origin: bottom left;*/
+/*}*/
+
 .slide-link {
-  position: relative;
-  text-decoration: none;
-  color: #1a1a1a;
-  font-weight: 500;
+    position: relative;
+    text-decoration: none;
+    color: #354766;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(53, 71, 102, 0.3);
+    transition: color 0.25s ease;
 }
 
 .slide-link::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 2px;
-  bottom: -2px;
-  left: 0;
-  background-color: #0066ff;
-  transform: scaleX(0);
-  transform-origin: bottom right;
-  transition: transform 0.25s ease-out;
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -1px;
+    left: 0;
+    background-color: #354766;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
 }
 
-.slide-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: bottom left;
+.slide-link:hover,
+.slide-link:focus-visible {
+    color: #172a49;
+}
+
+.slide-link:hover::after,
+.slide-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+h1 .slide-link {
+    font-weight: inherit;
 }
 
 .work-text {
     background-color: white;
     border-radius: 20px;
     padding: 10px 15px;
+}
+
+.sort-toggle .btn {
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    line-height: 1.2;
+}
+
+/*.sort-toggle .btn {*/
+/*    font-size: 0.7rem;*/
+/*    padding: 0.1rem 0.4rem;*/
+/*    line-height: 1.2;*/
+/*}*/
+
+.page-category {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #596b85;
+    margin-bottom: 0.25rem;
 }

@@ -3,14 +3,40 @@
 
 {% block content %}
     <br>
-    <h1 class="display-6">{{ publication.name }} {% if publication.publication_type == "Book" %}({{ publication.year_first_published }}){% endif %}</h1><br>
-    {% for pub in publication.instances.all %}
-        {% for appearance in pub.appearances.all %}
-            
-            <a class="slide-link" href={{ appearance.get_absolute_url }}>{{ appearance.work.title }}</a><br>
-            
-            {% endfor %}
-    {% endfor %}
+{#    <h1 class="display-6 {% if publication.publication_type == "Book" %} fst-italic {% endif %}">{{ publication.name }}#}
+{#        {% if publication.publication_type == "Book" %}(#}
+{#            {{ publication.year_first_published }}){% endif %}</h1>#}
+    <div class="page-category">Publication</div>
+    <h1 class="display-6">
+    <span class="{% if publication.italicize_title %}fst-italic{% endif %}">
+        {{ publication.name }}
+    </span>
+    {% if publication.publication_type == "Book" and publication.year_first_published %}
+        ({{ publication.year_first_published }})
+    {% endif %}
+</h1>
+    {% if publication.publication_notes %}
+        {{ publication.publication_notes | safe }}
+    {% endif %}
+    <hr>
+    {% if publication.publication_type == "Book" %}
+        <h1 class="display-7">Editions and Printings</h1>
+    {% elif publication.publication_type == "Periodical" %}
+        <h1 class="display-7">Issues</h1>
+    {% else %}
+        <h1 class="display-7">Cataloged Versions</h1>
+    {% endif %}
 
-
+{#    {% for instance in publication.instances.all %}#}
+{#        <a href="{{ instance.get_absolute_url }}">{{ instance }} <br>#}
+{#    {% endfor %}#}
+    {% for instance in publication.instances.all %}
+    <a class="slide-link" href="{{ instance.get_absolute_url }}">
+        <span class="{% if publication.italicize_title %}fst-italic{% endif %}">
+            {{ instance.display_title }}
+        </span>
+        {{ instance.bibliographic_details }}
+    </a>
+    <br>
+{% endfor %}
 {% endblock content %}

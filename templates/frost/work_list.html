@@ -1,11 +1,15 @@
 {% extends "_base.html" %}
 
 {% block content %}
-<br>
-<h1 class="display-6">Works by Robert Frost</h1>
-    
-{% for work in works %}
-    <a class="slide-link" href="{{ work.get_absolute_url }}">{{ work.title }} ({{ work.first_publication_year }})</a> <br>
-{% endfor %}
+    <br>
+    <div class="page-category">Index of works</div>
+    <h1 class="display-6">Works by Robert Frost</h1>
+    (and year <span class="fst-italic">first</span> published)
+    <hr>
+
+    {% for work in works %}
+        <a class="slide-link" href="{{ work.get_absolute_url }}">{{ work.title }}
+            ({{ work.first_publication_year }})</a> <br>
+    {% endfor %}
 
 {% endblock content %}

@@ -1,35 +1,3 @@
-# from django.contrib import admin
-#
-# from .models import Work, Publication, Appearance, PublicationInstance
-#
-#
-# class AppearanceInline(admin.TabularInline):
-#     model = Appearance
-#     exclude = ('work_text', 'appearance_notes',)
-#     extra = 0
-#
-# @admin.register(Publication)
-# class PublicationAdmin(admin.ModelAdmin):
-#     list_display = ['name',]
-#     ordering = ('name',)
-#
-# @admin.register(PublicationInstance)
-# class PublicationInstanceAdmin(admin.ModelAdmin):
-#     list_display = ['__str__',]
-#
-# @admin.register(Work)
-# class WorkAdmin(admin.ModelAdmin):
-#     list_display = ['title',]
-#     ordering = ('title',)
-#     inlines = [AppearanceInline,]
-#
-# @admin.register(Appearance)
-# class AppearanceAdmin(admin.ModelAdmin):
-#     list_display = ['work', 'publication_instance', 'first_appearance',
-#         'first_primary_collection_appearance', 'textual_variant',]
-#     ordering = ('work',)
-#
-
 from django import forms
 from django.contrib import admin
 from markdownx.widgets import AdminMarkdownxWidget
@@ -52,9 +20,15 @@ class AppearanceAdminForm(forms.ModelForm):
         }
 
 
-class AppearanceInline(admin.TabularInline):
+class AppearanceInline(admin.StackedInline):
     model = Appearance
     exclude = ("work_text", "appearance_notes")
+    extra = 0
+    show_change_link = True
+
+
+class PublicationInstanceInline(admin.StackedInline):
+    model = PublicationInstance
     extra = 0
     show_change_link = True
 
@@ -63,11 +37,12 @@ class AppearanceInline(admin.TabularInline):
 class PublicationAdmin(admin.ModelAdmin):
     list_display = ["name"]
     ordering = ("name",)
+    inlines = [PublicationInstanceInline,]
 
 
 @admin.register(PublicationInstance)
 class PublicationInstanceAdmin(admin.ModelAdmin):
-    list_display = ["__str__"]
+    list_display = ["__str__", "owned"]
 
 
 @admin.register(Work)

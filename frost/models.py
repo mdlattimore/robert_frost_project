@@ -1,5 +1,6 @@
 from datetime import date
 
+import roman
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
@@ -47,6 +48,15 @@ class Publication(models.Model):
 
     def get_absolute_url(self):
         return reverse("publication_detail", args=[self.slug])
+
+    @property
+    def italicize_title(self):
+        return self.publication_type in {
+            "Book",
+            "Periodical",
+            "Pamphlet",
+            "Broadside",
+        }
 
     def __str__(self):
         return self.name
@@ -159,12 +169,24 @@ class PublicationInstance(models.Model):
             raise ValidationError(errors)
 
     def __str__(self):
+        return f"{self.display_title} {self.bibliographic_details}"
+
+    @property
+    def display_title(self):
+        if self.publication.publication_type == "Letter":
+            sender = self.letter_from or "Unknown"
+            recipient = self.letter_to or "Unknown"
+
+            return f"Letter from {sender} to {recipient}"
+
+        return self.publication.name
+
+    @property
+    def bibliographic_details(self):
         pub_type = self.publication.publication_type
-        publication_date = self.formatted_publication_date
+        details = [f"({self.formatted_publication_date})"]
 
         if pub_type == "Book":
-            details = []
-
             if self.edition:
                 details.append(f"Ed. {self.edition}")
 
@@ -174,43 +196,14 @@ class PublicationInstance(models.Model):
             if self.state:
                 details.append(f"State {self.state}")
 
-            description = (
-                f"{self.publication} ({publication_date})"
-            )
-
-            if details:
-                description += " | " + " | ".join(details)
-
-            return description
-
         elif pub_type == "Periodical":
-            details = []
-
             if self.volume:
                 details.append(f"Vol. {self.volume}")
 
             if self.issue:
                 details.append(f"No. {self.issue}")
 
-            description = (
-                f"{self.publication} ({publication_date})"
-            )
-
-            if details:
-                description += " | " + " | ".join(details)
-
-            return description
-
-        elif pub_type == "Letter":
-            sender = self.letter_from or "Unknown"
-            recipient = self.letter_to or "Unknown"
-
-            return (
-                f"Letter from {sender} to {recipient} "
-                f"({publication_date})"
-            )
-
-        return f"{self.publication} ({publication_date})"
+        return " | ".join(details)
 
     @property
     def formatted_publication_date(self):
@@ -227,6 +220,8 @@ class PublicationInstance(models.Model):
 
         return f"{month} {self.publication_day}, {self.publication_year}"
 
+    def get_absolute_url(self):
+        return reverse("publication_instance_detail", args=[self.pk])
 
 def public_domain_cutoff():
     return date.today().year - 95
@@ -276,6 +271,10 @@ class Work(models.Model):
 
 
 class Appearance(models.Model):
+    class PaginationSequence(models.IntegerChoices):
+        UNNUMBERED = 10, "Unnumbered"
+        PREFATORY = 11, "Prefatory (Roman numerals)"
+        MAIN = 12, "Main text (Arabic numerals)"
 
     work = models.ForeignKey(
         Work,
@@ -294,8 +293,12 @@ class Appearance(models.Model):
         related_name="appearances",
     )
 
-    page_start = models.CharField(max_length=20, blank=True)
-    page_end = models.CharField(max_length=20, blank=True)
+    pagination_sequence = models.PositiveSmallIntegerField(
+        choices=PaginationSequence.choices,
+        default=PaginationSequence.MAIN,
+    )
+    page_number = models.PositiveSmallIntegerField(blank=True, null=True)
+    position_on_page = models.PositiveSmallIntegerField(default=1)
 
     published_title = models.CharField(
         max_length=200,
@@ -338,26 +341,23 @@ class Appearance(models.Model):
         null=True,
     )
 
-    def clean(self):
-        super().clean()
 
-        if self.page_end and not self.page_start:
-            raise ValidationError({
-                "page_start": "An ending page requires a starting page."
-            })
 
     def __str__(self):
         return f"{self.display_title} ({self.publication_instance})"
 
     @property
     def pagination(self):
-        if not self.page_start:
+        if self.page_number is None:
             return ""
 
-        if not self.page_end or self.page_start == self.page_end:
-            return f"p. {self.page_start}"
+        if self.pagination_sequence == self.PaginationSequence.PREFATORY:
+            return f"{roman.toRoman(self.page_number).lower()}"
 
-        return f"pp. {self.page_start}–{self.page_end}"
+        if self.pagination_sequence == self.PaginationSequence.UNNUMBERED:
+            return f"[{self.page_number}]"
+
+        return f"{self.page_number}"
 
     @property
     def display_title(self):
@@ -366,6 +366,17 @@ class Appearance(models.Model):
     @property
     def formatted_work_text(self):
         return mark_safe(markdownify(self.work_text or ""))
+
+    @property
+    def position(self):
+        if self.page_number is None:
+            return None
+
+        return (
+            f"{self.pagination_sequence:02d}"
+            f"{self.page_number:04d}"
+            f"{self.position_on_page:02d}"
+        )
 
     def get_absolute_url(self):
         return reverse("appearance_detail", args=[self.pk])

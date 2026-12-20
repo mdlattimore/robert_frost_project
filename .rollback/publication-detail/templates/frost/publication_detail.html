@@ -1,0 +1,20 @@
+{% extends "_base.html" %}
+
+
+{% block content %}
+    <br>
+    <h1 class="display-6">{{ publication.name }} {% if publication.publication_type == "Book" %}({{ publication.year_first_published }}){% endif %}</h1>
+    {% if publication.publication_notes %}
+    {{ publication.publication_notes | safe}}
+    {% endif %}
+    <hr>
+    {% for pub in publication.instances.all %}
+        {% for appearance in pub.appearances.all %}
+            
+            <a class="slide-link" href={{ appearance.get_absolute_url }}>{{ appearance.work.title }}</a><br>
+            
+            {% endfor %}
+    {% endfor %}
+
+
+{% endblock content %}

@@ -6,15 +6,33 @@
 
 {% block content %}
     <br>
-
-    <h1 class="display-6">{% if appearance.published_title %}{{ appearance.published_title }}{% else %}
-        {{ appearance.work }}{% endif %}</h1>
+<div class="page-category">Work Appearance</div>
+    <h1 class="display-6">
+    <a href="{{ appearance.work.get_absolute_url }}" class="slide-link">
+        {{ appearance.display_title }}
+    </a>
+</h1>
     <hr>
-    <p>{{ appearance.publication_instance }}<br>
-        First appearance in any publication: {{ appearance.first_appearance | yesno | title }}<br>
-        First appearance in primary collection: {{ appearance.first_primary_collection_appearance | yesno | title }}<br>
-        Reference text: {{ appearance.is_reference_text | yesno | title }} <br>
-        Textual variant: {{ appearance.textual_variant | yesno | title }} {% if appearance.textual_variant %}(Variants
+    {#    <p><a href="{{ appearance.publication_instance.get_absolute_url }}"#}
+    {#            {% if appearance.publication_instance.publication.publication_type == "Book" %}class="fst-italic"{% endif %}> {{ appearance.publication_instance }}</a><br>#}
+    <p>{% with instance=appearance.publication_instance %}
+        <a class="slide-link" href="{{ instance.get_absolute_url }}">
+        <span class="{% if instance.publication.italicize_title %}fst-italic{% endif %}">
+            {{ instance.display_title }}
+        </span>
+            {{ instance.bibliographic_details }}
+        </a>
+    {% endwith %}<br>
+    
+        p. {{ appearance.pagination }}<br>
+        First appearance in any publication: <span {% if appearance.first_appearance %} style="color:green" {% else %}
+                                                            style="color:red" {% endif %}>{{ appearance.first_appearance | yesno | title }}</span><br>
+        First appearance in primary collection: <span {% if appearance.first_primary_collection_appearance %} style="color:green" {% else %}
+                                                            style="color:red" {% endif %}>{{ appearance.first_primary_collection_appearance | yesno | title }}</span><br>
+        Reference text: <span {% if appearance.is_reference_text  %} style="color:green" {% else %}
+                                                            style="color:red" {% endif %}>{{ appearance.is_reference_text | yesno | title }}</span><br>
+        Textual variant: <span {% if appearance.textual_variant  %} style="color:green" {% else %}
+                                                            style="color:red" {% endif %}>{{ appearance.textual_variant | yesno | title }}</span> {% if appearance.textual_variant %}(Variants
             appear below in bold with reference text following in brackets){% endif %}</p>
     {% if appearance.appearance_notes %}<p>Notes:<br>
         {{ appearance.appearance_notes }}</p>{% endif %}

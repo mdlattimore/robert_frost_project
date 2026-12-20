@@ -3,19 +3,35 @@
 
 {% block content %}
     <br>
+    <div class="page-category">Work</div>
     <h1 class="display-6">{{ work.title }}</h1>
     <p>"{{ work.first_line }}"<br>
-    First published: {{ work.first_publication_year }}<br>
-        
-        Public Domain? <span {% if work.in_public_domain %} style="color:green" {% else %} style="color:red" {% endif %}>{{ work.in_public_domain | yesno | title}}</span><br>
-    {{ work.notes }}</p>
-    <br>
+
+        First published: {{ work.first_publication_year }}<br>
+
+        Public Domain? <span {% if work.in_public_domain %} style="color:green" {% else %}
+                                                            style="color:red" {% endif %}>{{ work.in_public_domain | yesno | title }}</span><br>
+        {{ work.notes }}</p>
+    <hr>
     <h1 class="display-7">Appearances</h1>
     <p>* Denotes reference text</p>
-    
-    {% for appearance in work.appearances.all %}
-        {% if appearance.is_reference_text %}*{% endif %}<a href="{{ appearance.get_absolute_url }}">{{ appearance.publication_instance }}</a><br>
-    {% endfor %}
-    
+
+{#    {% for appearance in appearances %}#}
+{#        {% if appearance.is_reference_text %}*{% endif %}#}
+{#        <a href="{{ appearance.get_absolute_url }}">{{ appearance.publication_instance }}</a><br>#}
+{#    {% endfor %}#}
+    {% for appearance in appearances %}
+    {% with instance=appearance.publication_instance %}
+        {% if appearance.is_reference_text %}*{% endif %}
+        <a class="slide-link" href="{{ appearance.get_absolute_url }}">
+            <span class="{% if instance.publication.italicize_title %}fst-italic{% endif %}">
+                {{ instance.display_title }}
+            </span>
+            {{ instance.bibliographic_details }}
+        </a>
+        <br>
+    {% endwith %}
+{% endfor %}
+
 
 {% endblock content %}

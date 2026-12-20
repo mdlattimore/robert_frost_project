@@ -4,5 +4,11 @@
 {% block title %}Home page{% endblock title %}
 
 {% block content %}
-<h1 class="display-4 text-center">Robert Frost Project</h1>
+    <br>
+
+    {{ content.home_html|safe }}
+
+
 {% endblock content %}
+
+

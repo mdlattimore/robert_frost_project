@@ -1,0 +1,25 @@
+--- a/frost/views.py
++++ b/frost/views.py
+@@ -37,9 +37 @@
+ 
+-    def get_context_data(self, **kwargs):
+-        context = super().get_context_data(**kwargs)
+-        context["appearances"] = (
+-            Appearance.objects.filter(publication_instance__publication=self.object)
+-            .select_related("work")
+-            .order_by("work__title")
+-        )
+-        return context
+--- a/templates/frost/publication_detail.html
++++ b/templates/frost/publication_detail.html
+@@ -10,4 +10,8 @@
+     <hr>
+-    {% for appearance in appearances %}
+-        <a class="slide-link" href="{{ appearance.get_absolute_url }}">{{ appearance.work.title }}</a><br>
++    {% for pub in publication.instances.all %}
++        {% for appearance in pub.appearances.all %}
++            
++            <a class="slide-link" href={{ appearance.get_absolute_url }}>{{ appearance.work.title }}</a><br>
++            
++            {% endfor %}
+     {% endfor %}
